@@ -1,0 +1,39 @@
+@use "../../Components/Styles/theme" as *;
+
+.categoryContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.categoryBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+    margin-top: 40px;
+}
+
+.categoryImg {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 1px solid #c2bebe;
+    transition: transform .3s ease, border-color .3s ease;
+}
+
+.categoryBtn:hover .categoryImg {
+    border-color: $primary;
+    transform: scale(1.05);
+}
+
+
+.categoryTitle {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #333;
+}
