@@ -1,8 +1,13 @@
+import { BrowserRouter, Routes } from 'react-router-dom';
 import './App.scss';
 
 function App() {
   return (
-    <div>React</div>
+    <BrowserRouter>
+      <Routes>
+        
+      </Routes>
+    </BrowserRouter>
   )
 }
 
