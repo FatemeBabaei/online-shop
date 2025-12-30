@@ -1,0 +1,31 @@
+@use "../Styles/theme" as *;
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    padding: 15px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    transition: transform .3s ease, border .3s ease;
+    border-color: $accent;
+}
+
+.ImageCard {
+    width: 280px;
+    height: 280px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.productName {
+    margin-bottom: 8px;
+    text-align: center;
+}
