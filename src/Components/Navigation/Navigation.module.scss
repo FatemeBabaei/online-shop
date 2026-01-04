@@ -1,0 +1,26 @@
+@use "../Styles/theme" as *;
+
+.navbar {
+    background-color: $primary;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0px;
+
+    @media (max-width: 480px) {
+        padding: 10px 0px;
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+        padding: 20px 0px;
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    @media (min-width: 1025px) {
+        padding: 30px 0px;
+    }
+}
