@@ -1,15 +1,28 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import styles from "./SignIn.module.scss"
 import { useNavigate } from 'react-router-dom'
+import { MyContextAuthentication } from '../Provider/AuthenticationProvider'
 
-export default function SignIn({ AddUsers }) {
+export default function SignIn() {
 
+    const { handleSignIn } = useContext(MyContextAuthentication)
     const [dataUsers, setDataUsers] = useState({name: "", phone: ""})
     const navigate = useNavigate()
 
     const handleAddUsers = (e) => {
         e.preventDefault()
-        const result = AddUsers(dataUsers)
+        if(dataUsers.name.length === 0 || dataUsers.phone.length === 0) {
+            alert("لطفا نام و شماره تلفن را وارد نمایید")
+            return;
+        }
+
+        const Regex = /^09\d{9}$/;
+        if (!Regex.test(dataUsers.phone)) {
+          alert("شماره معتبر نیست!");
+          return;
+        }
+
+        const result = handleSignIn(dataUsers)
         setDataUsers({name: "", phone: ""})
         if (result) {
             navigate("/")
