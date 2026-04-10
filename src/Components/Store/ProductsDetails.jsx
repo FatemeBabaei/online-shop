@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import styles from "./ProductsDetails.module.scss"
+import Counter from './Counter';
 
 export default function ProductsDetails({ data }) {
 
+    const [count, setCount] = useState(0)
     const { category, id } = useParams();
     const navigate = useNavigate();
-    const [count, setCount] = useState(0)
 
     const categoryProducts = data.filter(p => p.category === category);
     const product = categoryProducts.find((p) => p.id === parseInt(id));
@@ -19,15 +20,6 @@ export default function ProductsDetails({ data }) {
         navigate(`/${category}`);
     }
 
-    const handleChangeCount = (x) => {
-        if(count + x > product.stock) {
-            alert("Sorry, out of stock")
-            return;
-        }
-
-        setCount(n => n + x)
-    }
-    
     return (
         <div className={styles.ProductDetails}>
             <button className={styles.backBtn} onClick={hadleBackToList}>↩</button>
@@ -39,12 +31,8 @@ export default function ProductsDetails({ data }) {
                 <p>{product.price}</p>
                 <p>stock: {product.stock}</p>
                 {count === 0 
-                    ? (<button className={styles.addBtn} onClick={() => handleChangeCount(+1)}>Add to Cart</button>)
-                    : (<div className={styles.containerCount}>
-                            <button onClick={() => handleChangeCount(1)}>+</button>    
-                            <div>{count}</div> 
-                            <button onClick={() => handleChangeCount(-1)}>-</button>               
-                      </div>)
+                    ? (<button className={styles.addBtn} onClick={() => setCount(n => n + 1)}>Add to Cart</button>)
+                    : (<Counter count={count} setCount={setCount} stock={product.stock} />)
                 }
             </span>
             </div>
