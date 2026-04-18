@@ -1,12 +1,16 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import SearchBox from './SearchBox'
 import ProductsList from '../Store/ProductsList'
+import { MyContextSearch } from '../Provider/SearchProvider'
 
-export default function SearchPage({ searchText, setSearchText, data }) {
+export default function SearchPage() {
+
+    const { data } = useContext(MyContextSearch)
+
     return (
         <div>
-            <SearchBox searchText={searchText} setSearchText={setSearchText} />
-            <ProductsList data={data} />
+            <SearchBox />
+            <ProductsList data={data}  />
         </div>
     )
 }

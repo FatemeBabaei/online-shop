@@ -16,7 +16,7 @@ export default function ProductsList({ data }) {
         if (category) {
             navigate(`/${category}/${id}`)
         } else {
-            navigate(`/product/${id}`)
+            navigate(`/search/${id}`)
         }
     }
     
