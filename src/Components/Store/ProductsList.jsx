@@ -8,14 +8,18 @@ export default function ProductsList({ data }) {
     const { category } = useParams();
     const navigate = useNavigate();
     
-    const filterProducts = data.filter(
-        product => product.category === category
-    );
+    const filterProducts = category 
+        ? data.filter(product => product.category === category)
+        : data
 
     const handleSelectDetails = (id) => {
-        navigate(`/${category}/${id}`);
+        if (category) {
+            navigate(`/${category}/${id}`)
+        } else {
+            navigate(`/product/${id}`)
+        }
     }
-
+    
     return (
         <div className={styles.ProductsList}>
             {filterProducts.map(item => (

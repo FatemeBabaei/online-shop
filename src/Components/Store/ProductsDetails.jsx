@@ -9,8 +9,7 @@ export default function ProductsDetails({ data }) {
     const { category, id } = useParams();
     const navigate = useNavigate();
 
-    const categoryProducts = data.filter(p => p.category === category);
-    const product = categoryProducts.find((p) => p.id === parseInt(id));
+    const product = data.find((p) => p.id === parseInt(id));
 
     if (!product) {
         return alert("Not Found");

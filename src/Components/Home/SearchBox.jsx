@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
 import styles from "./SearchBox.module.scss";
+import { useNavigate } from 'react-router-dom';
 
-export default function SearchBox() {
+export default function SearchBox({ searchText, setSearchText }) {
+  
+  const navigate = useNavigate()
 
-  const [searchText, setSearchText] = useState("")
+  const handleSearch = () => {
+    navigate("/search")  
+  }
 
   return (
     <div className={styles.searchBoxWrapper}>
@@ -12,7 +17,9 @@ export default function SearchBox() {
             onChange={(e) => setSearchText(e.target.value)}
             value={searchText}
             type='text' 
-            placeholder='Search...' />
+            placeholder='Search...' 
+            onClick={handleSearch}            
+        />
     </div>
   )
 }
